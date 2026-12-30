@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245b8f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<title>ဆိုင်ဘောင်ချာ</title>
+<style>
+:root{--accent:#245b8f;--soft:#eaf2fa;--line:#8aa9c5;--paper-width:210mm;--paper-height:auto;--ink:#17212b}
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:var(--ink);font-family:"Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif}
+.wrap{max-width:920px;margin:auto;padding:10px}.panel{background:#fff;border-radius:13px;padding:14px;margin:10px 0;box-shadow:0 2px 12px #122b4412}
+h1{font-size:22px;text-align:center;color:var(--accent);margin:4px}h2{font-size:16px;margin:15px 0 8px;color:#243b53}.small{font-size:12px;color:#667}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}label{display:block;font-size:13px;margin:6px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5df;border-radius:8px;font:inherit;background:white}
+button{border:0;border-radius:9px;padding:10px 13px;background:var(--accent);color:white;font:inherit;cursor:pointer;margin:3px}
+button.secondary{background:#e7eef5;color:#173c5c}button.danger{background:#b83232}.actions{display:flex;flex-wrap:wrap;gap:4px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px}th,td{border:1px solid var(--line);padding:6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--soft);color:var(--accent)}td input{border:0;padding:4px;min-width:0;text-align:center}
+#items th:nth-child(1),#rTable th:nth-child(1){width:7%}#items th:nth-child(2),#rTable th:nth-child(2){width:43%;text-align:left}
+#items th:nth-child(3),#rTable th:nth-child(3){width:12%}#items th:nth-child(4),#rTable th:nth-child(4){width:18%}#items th:nth-child(5),#rTable th:nth-child(5){width:20%}
+#items td:nth-child(2),#rTable td:nth-child(2){text-align:left}
+.receipt{border:2px solid var(--accent);padding:12px;background:#fff;color:var(--ink);width:100%}
+.receiptHead{text-align:center;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:8px}
+.receiptHead h1{font-size:24px;color:var(--accent)}.shopCategory{font-size:13px;font-weight:600}
+.muted{color:#536577;font-size:12px}.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;margin:7px 0}
+.meta span{min-width:0}.sumrow{display:flex;justify-content:flex-end;margin-top:5px;font-size:12px}
+.sumrow b{min-width:35%;text-align:right;border-top:1px solid var(--accent);padding-top:4px}
+.signatures{display:flex;justify-content:space-between;text-align:center;margin-top:28px;font-size:12px}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.wrap{padding:6px}.panel{padding:9px}th,td{font-size:10px;padding:3px}.receipt{padding:6px}.receiptHead h1{font-size:19px}}
+@media print{@page{size:var(--paper-width) var(--paper-height);margin:5mm}body{background:#fff}.wrap{max-width:none;padding:0}.no-print{display:none!important}.panel{box-shadow:none;margin:0;padding:0}.receipt{border:1px solid var(--accent);break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body><main class="wrap">
+<section class="panel no-print">
+<h1>ဆိုင်ဘောင်ချာ</h1><p class="small" style="text-align:center">အင်တာနက်မရှိလည်း အသုံးပြုနိုင်သည်။ ဆိုင်အချက်အလက်နှင့် ဘောင်ချာမှတ်တမ်းကို ဖုန်းထဲတွင် သိမ်းထားမည်။</p>
+<h2>၁။ ဆိုင်အချက်အလက်</h2>
+<div class="grid">
+<div><label>သိမ်းထားသောဆိုင် ရွေးရန်</label><select id="shopSelect"></select></div>
+<div><label>ဆိုင်အမည်</label><input id="shopName" placeholder="ဆိုင်အမည်"></div>
+<div><label>ဆိုင်အမျိုးအစား</label><input id="shopCategory" placeholder="ဥပမာ - လျှပ်စစ်ပစ္စည်းဆိုင်"></div>
+<div><label>ဖုန်းနံပါတ်</label><input id="shopPhone" placeholder="09..."></div>
+<div style="grid-column:1/-1"><label>ဆိုင်လိပ်စာ</label><input id="shopAddress" placeholder="ဆိုင်လိပ်စာ"></div>
+</div>
+<div class="actions"><button id="saveShop">ဆိုင်သိမ်း / ပြင်ဆင်သိမ်း</button><button class="secondary" id="newShop">ဆိုင်အသစ်</button><button class="danger" id="deleteShop">ဆိုင်ဖျက်ရန်</button></div>
+<h2>၂။ ဘောင်ချာအရွယ်အစား</h2><div class="grid">
+<div><label>အကျယ် (mm)</label><input id="paperWidth" type="number" min="50" max="500" value="210"></div>
+<div><label>အမြင့် (mm) — 0 = အလိုအလျောက်</label><input id="paperHeight" type="number" min="0" max="1000" value="0"></div></div>
+<h2>၃။ ဒီဇိုင်းရွေးရန်</h2><div class="grid">
+<div><label>ဘောင်ချာဒီဇိုင်း (ကိုယ်တိုင်ရွေးရန်)</label><select id="design">
+<option value="plain">၁၁။ ရိုးရိုးအဖြူ</option><option value="blue">၁။ အပြာ</option><option value="green">၂။ အစိမ်း</option><option value="pink">၃။ ပန်းရောင် (လျှပ်စစ်ဆိုင်အတွက် သန့်ရှင်းရိုးရှင်း)</option><option value="red">၄။ ကြက်သွေး</option><option value="purple">၅။ ခရမ်း</option><option value="orange">၆။ လိမ္မော်</option><option value="teal">၇။ စိမ်းပြာ</option><option value="navy">၈။ နက်ပြာ</option><option value="brown">၉။ အညို</option><option value="gray">၁၀။ မီးခိုး</option>
+</select></div><div><label>ကိုယ်ပိုင်အရောင်</label><input id="customColor" type="color" value="#245b8f"></div></div>
+<h2>၄။ ဘောင်ချာအချက်အလက်</h2><div class="grid">
+<div><label>ဘောင်ချာအမှတ်</label><input id="voucherNo" value="ဘောင်ချာ-0001"></div>
+<div><label>ရက်စွဲ</label><input id="date" type="date"></div>
+<div><label>ဝယ်သူအမည်</label><input id="buyer" placeholder="ဝယ်သူအမည်"></div>
+<div><label>ဝယ်သူဖုန်း</label><input id="buyerPhone" placeholder="ဝယ်သူဖုန်း"></div>
+<div style="grid-column:1/-1"><label>ဝယ်သူလိပ်စာ</label><input id="buyerAddress" placeholder="ဝယ်သူလိပ်စာ"></div></div>
+<h2>၅။ ပစ္စည်းစာရင်း</h2><div style="overflow-x:auto"><table id="items"><thead><tr><th>စဉ်</th><th>ပစ္စည်းအမည်</th><th>ဦးရေ</th><th>နှုန်း</th><th>သင့်ငွေ</th></tr></thead><tbody></tbody></table></div>
+<div class="actions"><button id="addItem">+ ပစ္စည်းထပ်ထည့်ရန်</button><button id="saveVoucher" class="secondary">ဘောင်ချာသိမ်းရန်</button><button id="print">Print / PDF သိမ်းရန်</button><button id="reset" class="secondary">ဘောင်ချာအသစ်</button></div>
+<h2>၆။ ဘောင်ချာအဟောင်း</h2><div class="grid"><div><label>သိမ်းထားသောဘောင်ချာ ရွေးရန်</label><select id="historySelect"><option value="">-- ဘောင်ချာရွေးပါ --</option></select></div><div class="actions" style="align-items:end"><button id="loadVoucher" class="secondary">ပြန်ဖွင့်ရန်</button><button id="deleteVoucher" class="danger">ဖျက်ရန်</button></div></div>
+<h2>၇။ ဒေတာအရန်သိမ်း / ပြန်ထည့်</h2><p class="small">ဖုန်းအသစ်သို့ ပြောင်းသည့်အခါ သို့မဟုတ် App အသစ်တင်သည့်အခါ ဒေတာမပျောက်စေရန် အရန်ဖိုင်ထုတ်ပါ။</p>
+<div class="actions"><button id="exportData" class="secondary">ဒေတာ Backup ထုတ်ရန်</button><label class="small" style="display:inline-block">Backup ပြန်ထည့်ရန် <input id="importData" type="file" accept="application/json"></label></div>
+</section>
+<section class="panel"><div class="receipt" id="printArea">
+<div class="receiptHead"><h1 id="rShop">ဆိုင်အမည်</h1><div class="shopCategory" id="rCategory"></div><div id="rAddress" class="muted"></div><div id="rPhone" class="muted"></div></div>
+<div class="meta"><span>ဘောင်ချာအမှတ် - <b id="rNo"></b></span><span>ဝယ်သူအမည် - <b id="rBuyer"></b></span><span>ရက်စွဲ - <b id="rDate"></b></span></div>
+<div class="meta"><span id="rBuyerPhone"></span><span id="rBuyerAddress"></span></div>
+<table id="rTable"><thead><tr><th>စဉ်</th><th>ပစ္စည်းအမည်</th><th>ဦးရေ</th><th>နှုန်း</th><th>သင့်ငွေ</th></tr></thead><tbody id="rItems"></tbody></table>
+<div class="sumrow"><b>စုစုပေါင်း - <span id="rSubtotal">0/-</span></b></div>
+<div class="signatures"><span>ဝယ်ယူသူလက်မှတ်</span><span>ရောင်းချသူလက်မှတ်</span></div>
+</div></section></main>
+<script>
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('en-US');
+const palettes={plain:['#555555','#ffffff','#bbbbbb'],blue:['#245b8f','#eaf2fa','#8aa9c5'],green:['#28734a','#eaf5ee','#91b9a0'],pink:['#b84e83','#fff0f6','#d9a2bd'],red:['#9b3345','#faedf0','#c9959e'],purple:['#68439a','#f2edfa','#b6a3d0'],orange:['#b45b20','#fff1e5','#d9a77f'],teal:['#167b7b','#e8f6f5','#8bbfbd'],navy:['#263b63','#edf1fa','#9aa9c7'],brown:['#795548','#f4efec','#b9a59a'],gray:['#626b73','#f0f2f4','#b5bcc2']};
+let shops=JSON.parse(localStorage.getItem('voucher_shops')||'[]'), history=JSON.parse(localStorage.getItem('voucher_history')||'[]'),selected=-1;
+function applyPalette(k){let p=palettes[k]||palettes.blue;document.documentElement.style.setProperty('--accent',p[0]);document.documentElement.style.setProperty('--soft',p[1]);document.documentElement.style.setProperty('--line',p[2]);}
+function updateColor(){let k=$('design').value;if(k==='custom'){let c=$('customColor').value;applyPalette('plain');document.documentElement.style.setProperty('--accent',c);document.documentElement.style.setProperty('--soft',c+'20');document.documentElement.style.setProperty('--line',c+'99')}else applyPalette(k)}
+$('design').onchange=()=>{updateColor();update()};$('customColor').oninput=()=>{$('design').value='custom';updateColor();update()};
+function saveShops(){localStorage.setItem('voucher_shops',JSON.stringify(shops))}
+function saveHistory(){localStorage.setItem('voucher_history',JSON.stringify(history))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderSelect(){let s=$('shopSelect');s.innerHTML='<option value="">-- ဆိုင်ရွေးပါ --</option>'+shops.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join('');s.value=selected>=0?String(selected):''}
+function fillShop(){let x=shops[selected];$('shopName').value=x?.name||'';$('shopCategory').value=x?.category||'';$('shopPhone').value=x?.phone||'';$('shopAddress').value=x?.address||'';update()}
+$('shopSelect').onchange=()=>{selected=$('shopSelect').value===''?-1:Number($('shopSelect').value);fillShop()};
+$('saveShop').onclick=()=>{let x={name:$('shopName').value.trim(),category:$('shopCategory').value.trim(),phone:$('shopPhone').value.trim(),address:$('shopAddress').value.trim()};if(!x.name)return alert('ဆိုင်အမည် ဖြည့်ပါ');if(selected>=0)shops[selected]={...shops[selected],...x};else{shops.push(x);selected=shops.length-1}saveShops();renderSelect();fillShop();alert('ဆိုင်အချက်အလက် သိမ်းပြီးပါပြီ')};
+$('newShop').onclick=()=>{selected=-1;renderSelect();['shopName','shopCategory','shopPhone','shopAddress'].forEach(id=>$(id).value='');update()};
+$('deleteShop').onclick=()=>{if(selected<0)return alert('ဖျက်ရန် ဆိုင်ရွေးပါ');if(confirm('ဒီဆိုင်ကို ဖျက်မှာ သေချာပါသလား')){shops.splice(selected,1);selected=-1;saveShops();renderSelect();fillShop()}};
+function addRow(name='',qty='1',price='0'){let tr=document.createElement('tr');tr.innerHTML=`<td class="seq"></td><td><input class="iname" value="${esc(name)}" placeholder="ပစ္စည်းအမည်"></td><td><input class="qty" type="number" min="0" value="${qty}"></td><td><input class="price" type="number" min="0" value="${price}"></td><td class="amount">0</td>`;$('items').querySelector('tbody').append(tr);tr.querySelectorAll('input').forEach(x=>x.oninput=update);update()}
+$('addItem').onclick=()=>addRow();
+function getVoucher(){let rows=[...$('items').querySelectorAll('tbody tr')].map(tr=>({name:tr.querySelector('.iname').value,qty:tr.querySelector('.qty').value,price:tr.querySelector('.price').value}));return {id:Date.now(),shopName:$('shopName').value,shopCategory:$('shopCategory').value,shopPhone:$('shopPhone').value,shopAddress:$('shopAddress').value,no:$('voucherNo').value,date:$('date').value,buyer:$('buyer').value,buyerPhone:$('buyerPhone').value,buyerAddress:$('buyerAddress').value,design:$('design').value,customColor:$('customColor').value,paperWidth:$('paperWidth').value,paperHeight:$('paperHeight').value,rows}}
+function setVoucher(v){$('shopName').value=v.shopName||'';$('shopCategory').value=v.shopCategory||'';$('shopPhone').value=v.shopPhone||'';$('shopAddress').value=v.shopAddress||'';$('voucherNo').value=v.no||'';$('date').value=v.date||'';$('buyer').value=v.buyer||'';$('buyerPhone').value=v.buyerPhone||'';$('buyerAddress').value=v.buyerAddress||'';$('design').value=palettes[v.design]?v.design:'plain';$('customColor').value=v.customColor||'#245b8f';$('paperWidth').value=v.paperWidth||210;$('paperHeight').value=v.paperHeight||0;$('items').querySelector('tbody').innerHTML='';(v.rows||[]).forEach(r=>addRow(r.name,r.qty,r.price));if(!(v.rows||[]).length)addRow();updateColor();update()}
+function renderHistory(){$('historySelect').innerHTML='<option value="">-- ဘောင်ချာရွေးပါ --</option>'+history.map((v,i)=>`<option value="${i}">${esc(v.no||'ဘောင်ချာ')} — ${esc(v.buyer||'ဝယ်သူမသိ')} (${esc(v.date||'')})</option>`).join('')}
+$('saveVoucher').onclick=()=>{let v=getVoucher();if(!v.no.trim())return alert('ဘောင်ချာအမှတ် ဖြည့်ပါ');let ix=history.findIndex(x=>x.no===v.no);if(ix>=0)history[ix]=v;else history.unshift(v);saveHistory();renderHistory();alert('ဘောင်ချာသိမ်းပြီးပါပြီ')};
+$('loadVoucher').onclick=()=>{let i=$('historySelect').value;if(i==='')return alert('ဘောင်ချာရွေးပါ');setVoucher(history[Number(i)])};
+$('deleteVoucher').onclick=()=>{let i=$('historySelect').value;if(i===''||!confirm('ရွေးထားသောဘောင်ချာကို ဖျက်မလား'))return;history.splice(Number(i),1);saveHistory();renderHistory()};
+function update(){let pw=Math.max(50,Math.min(500,Number($('paperWidth').value)||210)),ph=Math.max(0,Math.min(1000,Number($('paperHeight').value)||0));document.documentElement.style.setProperty('--paper-width',pw+'mm');document.documentElement.style.setProperty('--paper-height',ph>0?ph+'mm':'auto');let sub=0,rbody='';[...$('items').querySelectorAll('tbody tr')].forEach((tr,i)=>{let n=tr.querySelector('.iname').value,q=Number(tr.querySelector('.qty').value)||0,p=Number(tr.querySelector('.price').value)||0,a=q*p;sub+=a;tr.querySelector('.seq').textContent=i+1;tr.querySelector('.amount').textContent=money(a);if(n||q||p)rbody+=`<tr><td>${i+1}</td><td>${esc(n)}</td><td>${money(q)}</td><td>${money(p)}</td><td>${money(a)}</td></tr>`});$('rItems').innerHTML=rbody;$('rShop').textContent=$('shopName').value||'ဆိုင်အမည်';$('rCategory').textContent=$('shopCategory').value;$('rAddress').textContent=$('shopAddress').value;$('rPhone').textContent=$('shopPhone').value?'ဖုန်း - '+$('shopPhone').value:'';$('rNo').textContent=$('voucherNo').value;$('rDate').textContent=$('date').value;$('rBuyer').textContent=$('buyer').value;$('rBuyerPhone').textContent=$('buyerPhone').value?'ဝယ်သူဖုန်း - '+$('buyerPhone').value:'';$('rBuyerAddress').textContent=$('buyerAddress').value?'ဝယ်သူလိပ်စာ - '+$('buyerAddress').value:'';$('rSubtotal').textContent=money(sub)+'/-'}
+$('print').onclick=()=>{update();window.print()};
+$('reset').onclick=()=>{if(!confirm('ဘောင်ချာအသစ် စမလား။'))return;$('voucherNo').value='ဘောင်ချာ-'+String(Date.now()).slice(-6);['buyer','buyerPhone','buyerAddress'].forEach(id=>$(id).value='');$('items').querySelector('tbody').innerHTML='';addRow();$('date').value=new Date().toISOString().slice(0,10);update()};
+$('exportData').onclick=()=>{let data={shops,history};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='voucher-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!confirm('လက်ရှိဒေတာကို Backup ထဲကဒေတာနဲ့ အစားထိုးမလား။'))return;shops=d.shops||[];history=d.history||[];saveShops();saveHistory();selected=-1;renderSelect();renderHistory();fillShop();alert('Backup ပြန်ထည့်ပြီးပါပြီ')}catch(err){alert('Backup ဖိုင်ဖတ်မရပါ')}e.target.value=''};
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',update));
+$('date').value=new Date().toISOString().slice(0,10);addRow();updateColor();renderSelect();renderHistory();update();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
